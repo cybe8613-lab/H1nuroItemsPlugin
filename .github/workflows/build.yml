@@ -1,0 +1,30 @@
+name: Build HinuroItems
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build
+        run: mvn -B clean package
+      - name: Verify main class exists
+        run: |
+          jar tf target/HinuroItems-1.2.0.jar | grep 'me/hinuro/hinuroitems/HinuroItems.class'
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: HinuroItems-1.2.0
+          path: target/HinuroItems-1.2.0.jar
+          if-no-files-found: error
+          
