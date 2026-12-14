@@ -1,0 +1,20 @@
+# Example item. Items created in-game are saved as separate YAML files.
+id: strength
+material: BLAZE_ROD
+name: "&cЖезл силы"
+lore:
+  - "&7ПКМ, чтобы получить Силу"
+glow: true
+cooldown: 5
+triggers:
+  - RIGHT_CLICK
+actions:
+  - type: POTION
+    effect: INCREASE_DAMAGE
+    amplifier: 2
+    duration: 10
+  - type: SOUND
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 1.0
+    pitch: 1.0
+    
