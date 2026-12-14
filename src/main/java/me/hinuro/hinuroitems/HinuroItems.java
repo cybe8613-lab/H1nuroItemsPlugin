@@ -616,4 +616,38 @@ public final class HinuroItems extends JavaPlugin
         p.openInventory(inv);
     }
 
-    private ItemStack button(Material material, String name
+        private ItemStack button(Material material, String name, String... lore) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+
+        if (meta != null) {
+            meta.setDisplayName(color(name));
+
+            List<String> lines = new ArrayList<>();
+            for (String line : lore) {
+                lines.add(color(line));
+            }
+
+            meta.setLore(lines);
+            item.setItemMeta(meta);
+        }
+
+        return item;
+    }
+
+    private String color(String text) {
+        return ChatColor.translateAlternateColorCodes('&', text);
+    }
+
+    private void fill(Inventory inv) {
+        ItemStack glass = button(
+                Material.GRAY_STAINED_GLASS_PANE, " "
+        );
+
+        for (int i = 0; i < inv.getSize(); i++) {
+            if (inv.getItem(i) == null) {
+                inv.setItem(i, glass);
+            }
+        }
+    }
+        }
