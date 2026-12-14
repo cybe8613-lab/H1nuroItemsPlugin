@@ -1,0 +1,16 @@
+name: HinuroItems
+version: 1.2.0
+main: me.hinuro.hinuroitems.HinuroItems
+api-version: '1.21'
+author: Hinuro
+description: Custom items with GUI editor, triggers and actions
+commands:
+  hi:
+    description: HinuroItems main command
+    usage: /hi
+    permission: hinuroitems.admin
+permissions:
+  hinuroitems.admin:
+    description: Allows managing HinuroItems
+    default: op
+    
